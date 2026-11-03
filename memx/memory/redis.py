@@ -42,19 +42,19 @@ class RedisMemory(BaseMemory):
         }
 
         if (await self.async_client.exists(self.key)) == 0:  # does not exist, create it
-            await self.async_client.json().set(self.key, Path.root_path(), data)  # ty: ignore[invalid-await]
+            await self.async_client.json().set(self.key, Path.root_path(), data)  # ty: ignore[no-matching-overload]
             if self.engine_config.ttl is not None:
                 await self.async_client.expire(self.key, self.engine_config.ttl)
         else:
             # TODO: merge ops in a transaction
             await self.async_client.json().arrappend(
                 self.key, self.engine_config.array_path, *messages
-            )  # ty: ignore[invalid-await]
-            await self.async_client.json().set(self.key, Path(".updated_at"), ts_now)  # ty: ignore[invalid-await]
+            )  # ty: ignore[no-matching-overload]
+            await self.async_client.json().set(self.key, Path(".updated_at"), ts_now)  # ty: ignore[no-matching-overload]
 
     async def get(self) -> list[JSON]:
-        messages = await self.async_client.json().get(self.key, self.engine_config.array_path)  # ty: ignore[invalid-await]
-        return messages or []
+        messages = await self.async_client.json().get(self.key, self.engine_config.array_path)
+        return messages or []  # ty: ignore[invalid-return-type]
 
     async def put(self, data: dict):
         await self.add([data])
@@ -79,15 +79,15 @@ class RedisMemorySync(MemorySync["RedisMemory"]):
         }
 
         if (self.pm.sync_client.exists(self.pm.key)) == 0:  # does not exist, create it
-            self.pm.sync_client.json().set(self.pm.key, Path.root_path(), data)
+            self.pm.sync_client.json().set(self.pm.key, Path.root_path(), data)  # ty: ignore[no-matching-overload]
             if self.pm.engine_config.ttl is not None:
                 self.pm.sync_client.expire(self.pm.key, self.pm.engine_config.ttl)
         else:
             # TODO: to transaction
             self.pm.sync_client.json().arrappend(
                 self.pm.key, self.pm.engine_config.array_path, *messages
-            )
-            self.pm.sync_client.json().set(self.pm.key, Path(".updated_at"), ts_now)
+            )  # ty: ignore[no-matching-overload]
+            self.pm.sync_client.json().set(self.pm.key, Path(".updated_at"), ts_now)  # ty: ignore[no-matching-overload]
 
     def get(self) -> list[JSON]:
         messages = self.pm.sync_client.json().get(self.pm.key, self.pm.engine_config.array_path)

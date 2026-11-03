@@ -80,7 +80,7 @@ class RedisEngineSync(EngineSync["RedisEngine"]):
         self.pe.sync_client.close()
 
     def get_session(self, id: str | UUID) -> RedisMemory | None:
-        if self.pe.sync_client.exists(f"{self.pe.key_prefix}{id}") > 0:  # ty: ignore[unsupported-operator]
+        if self.pe.sync_client.exists(f"{self.pe.key_prefix}{id}") > 0:
             return RedisMemory(
                 self.pe.async_client, self.pe.sync_client, self.pe.engine_config, str(id)
             )

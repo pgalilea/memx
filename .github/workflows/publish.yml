@@ -26,10 +26,10 @@ jobs:
 
       - uses: astral-sh/setup-uv@v10.0.1
         with:
-          version: "0.10.12"
+          version: "0.13.6"
 
       - name: Install dependencies
-        run: uv sync --all-extras
+        run: uv sync --all-extras --locked
 
       - name: Type check
         run: uv run ty check
