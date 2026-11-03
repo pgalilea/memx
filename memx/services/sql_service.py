@@ -26,7 +26,7 @@ async def get_session(
             )
         ).first()
 
-    if result[0] == 1:  # type: ignore
+    if result is not None and result[0] == 1:
         engine_config = SQLEngineConfig(
             table=sql_engine.table_name,
             add_query=sql_engine.add_sql,
@@ -43,7 +43,7 @@ def get_session_sync(
     with sql_engine.SyncSession() as session:
         result = session.execute(text(sql_engine.get_session_sql), {"session_id": id}).first()
 
-    if result[0] == 1:  # type: ignore
+    if result is not None and result[0] == 1:
         engine_config = SQLEngineConfig(
             table=sql_engine.table_name,
             add_query=sql_engine.add_sql,

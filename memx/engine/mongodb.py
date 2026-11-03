@@ -8,7 +8,7 @@ from memx.memory.mongodb import MongoDBMemory
 
 
 class MongoDBEngine(BaseEngine):
-    def __init__(self, uri: str, database: str, collection: str, ttl: int = None):
+    def __init__(self, uri: str, database: str, collection: str, ttl: int | None = None):
         """
         MongoDB memory engine.
 
@@ -39,13 +39,13 @@ class MongoDBEngine(BaseEngine):
     def create_session(self) -> MongoDBMemory:
         return MongoDBMemory(self.async_collection, self.sync_collection)
 
-    async def get_session(self, id: str) -> MongoDBMemory | None:
-        result = await self.async_collection.find_one({"session_id": id})
+    async def get_session(self, session_id: str) -> MongoDBMemory | None:
+        result = await self.async_collection.find_one({"session_id": session_id})
 
         if result:
-            return MongoDBMemory(self.async_collection, self.sync_collection, id)
+            return MongoDBMemory(self.async_collection, self.sync_collection, session_id)
 
-    def start_up(self, ttl: int = None):
+    def start_up(self, ttl: int):
         """Create the TTL index if it doesn't exist."""
 
         self._create_ttl_index(ttl)

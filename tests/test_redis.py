@@ -70,7 +70,7 @@ def test_ttl_sync(redis_uri: str):
     m1 = engine.create_session()
     m1.sync.add([{}, {}, {}])
 
-    assert 0 < m1.sync_client.ttl(m1.key) <= ttl  # type: ignore
+    assert 0 < m1.sync_client.ttl(m1.key) <= ttl  # ty: ignore[unsupported-operator]
 
 
 async def test_ttl_async(redis_uri: str):
@@ -79,7 +79,7 @@ async def test_ttl_async(redis_uri: str):
     m1 = engine.create_session()
     await m1.add([{}, {}, {}])
 
-    assert 0 < (await m1.async_client.ttl(m1.key)) <= ttl  # type: ignore
+    assert 0 < (await m1.async_client.ttl(m1.key)) <= ttl
 
     await engine.async_client.aclose()
 

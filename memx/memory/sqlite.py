@@ -13,10 +13,10 @@ from memx.utils.uuid import uuid7
 class SQLiteMemory(BaseMemory):
     def __init__(
         self,
-        async_session_maker: async_sessionmaker[AsyncSession],  # type: ignore
+        async_session_maker: async_sessionmaker[AsyncSession],
         sync_session_maker: sessionmaker[Session],
         engine_config: SQLEngineConfig,
-        session_id: str = None,
+        session_id: str | None = None,
     ):
         self.AsyncSession = async_session_maker
         self.SyncSession = sync_session_maker

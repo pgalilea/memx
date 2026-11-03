@@ -31,7 +31,7 @@ class SQLiteEngine(BaseEngine):
             class_=AsyncSession,
         )
 
-        drivers, others = uri.split(":", 1)  # type: ignore[reportUnusedVariable]
+        _, others = uri.split(":", 1)
         self.sync_engine = create_engine(
             f"sqlite:{others}",
             echo=False,
@@ -60,11 +60,13 @@ class SQLiteEngine(BaseEngine):
         )
         return SQLiteMemory(self.AsyncSession, self.SyncSession, engine_config)
 
-    async def get_session(self, id: str) -> SQLiteMemory | None:
+    async def get_session(self, session_id: str) -> SQLiteMemory | None:
         """Get a memory session."""
 
-        if engine_config := await sql_service.get_session(self, id):
-            return SQLiteMemory(self.AsyncSession, self.SyncSession, engine_config, id)
+        if engine_config := await sql_service.get_session(self, session_id):
+            return SQLiteMemory(
+                self.AsyncSession, self.SyncSession, engine_config, session_id
+            )
 
         return None  # explicit is better than implicit
 

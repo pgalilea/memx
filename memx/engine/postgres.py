@@ -43,7 +43,7 @@ class PostgresEngine(BaseEngine):
             **common_args,
             bind=self.async_engine,
             class_=AsyncSession,
-        )  # type: ignore
+        )  # ty: ignore[no-matching-overload]
 
         self.sync_engine = create_engine(
             uri,
@@ -53,7 +53,7 @@ class PostgresEngine(BaseEngine):
             **common_args,
             bind=self.sync_engine,
             class_=Session,
-        )  # type: ignore
+        )  # ty: ignore[no-matching-overload]
 
         self.sync = PostgresEngineSync(self)
 
@@ -70,11 +70,13 @@ class PostgresEngine(BaseEngine):
         )
         return PostgresMemory(self.AsyncSession, self.SyncSession, engine_config)
 
-    async def get_session(self, id: UUID) -> PostgresMemory | None:
+    async def get_session(self, session_id: str | UUID) -> PostgresMemory | None:
         """Get a memory session."""
 
-        if engine_config := await sql_service.get_session(self, str(id)):
-            return PostgresMemory(self.AsyncSession, self.SyncSession, engine_config, str(id))
+        if engine_config := await sql_service.get_session(self, str(session_id)):
+            return PostgresMemory(
+                self.AsyncSession, self.SyncSession, engine_config, str(session_id)
+            )
 
         return None  # explicit is better than implicit
 

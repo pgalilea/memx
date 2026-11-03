@@ -26,12 +26,12 @@ class State(TypedDict):
 def increment(state: State) -> State:
     # resume from memory: get_one returns the last stored state (or None)
     current = memory.sync.get_one()
-    counter = (current["counter"] if current else 0) + 1  # type: ignore
+    counter = (current["counter"] if current else 0) + 1
 
     # persist the new state
     memory.sync.put({"counter": counter})
 
-    return {"counter": counter}  # type: ignore
+    return {"counter": counter}
 
 
 builder = StateGraph(State)

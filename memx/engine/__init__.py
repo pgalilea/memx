@@ -33,7 +33,7 @@ class BaseEngine(ABC):
         pass
 
     @abstractmethod
-    def get_session(self, session_id: str) -> BaseMemory | None:
+    async def get_session(self, session_id: str) -> BaseMemory | None:
         """Get a memory session from backend."""
         pass
 

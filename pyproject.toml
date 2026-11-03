@@ -40,6 +40,7 @@ dev = [
     "redis>=7.0.1",
     "ruff>=0.14.2",
     "testcontainers[mongodb,postgres,redis]>=4.13.3",
+    "ty>=0.0.96",
 ]
 
 [project.optional-dependencies]
@@ -100,11 +101,23 @@ lines-after-imports = 2
 force-sort-within-sections = true
 combine-as-imports = true
 
-[tool.pyright]
-pythonVersion = "3.11"
-typeCheckingMode = "basic"
-reportInvalidTypeForm = "none"
-reportArgumentType = false
+[tool.ty.rules]
+invalid-type-form = "ignore" # pyright: reportInvalidTypeForm = "none"
+invalid-argument-type = "ignore" # pyright: reportArgumentType = false
+
+[tool.ty.analysis]
+# Only ty: ignore comments are accepted; type: ignore is treated as a plain comment.
+respect-type-ignore-comments = false
+
+[tool.ty.src]
+include = ["memx", "tests"]
+
+# Deprecated classes are intentionally exercised by their tests.
+[[tool.ty.overrides]]
+include = ["memx/memory/simple.py", "tests/test_simple.py"]
+
+[tool.ty.overrides.rules]
+deprecated = "ignore"
 
 [tool.pytest.ini_options]
 asyncio_mode = "auto"

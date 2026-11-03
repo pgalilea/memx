@@ -29,7 +29,7 @@ m1.sync.add([response.model_dump(mode="json")])
 m2 = engine.sync.get_session(m1.get_id())  # resume the session later
 assert m2 is not None
 message_history = messages_from_dict(
-    [{"type": d["type"], "data": d} for d in m2.sync.get()]  # type: ignore
+    [{"type": d["type"], "data": d} for d in m2.sync.get()]
 )  # get previous messages
 
 new_msg = HumanMessage("Good one! any other jokes?")

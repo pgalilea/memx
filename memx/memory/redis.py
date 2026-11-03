@@ -11,10 +11,10 @@ from memx.utils.uuid import uuid7
 class RedisMemory(BaseMemory):
     def __init__(
         self,
-        async_client: redis.asyncio.Redis,  # type: ignore
+        async_client: redis.asyncio.Redis,
         sync_client: redis.Redis,
         engine_config: RedisEngineConfig,
-        session_id: str = None,
+        session_id: str | None = None,
     ):
         self.async_client = async_client
         self.sync_client = sync_client
@@ -42,18 +42,18 @@ class RedisMemory(BaseMemory):
         }
 
         if (await self.async_client.exists(self.key)) == 0:  # does not exist, create it
-            await self.async_client.json().set(self.key, Path.root_path(), data)  # type: ignore
+            await self.async_client.json().set(self.key, Path.root_path(), data)  # ty: ignore[invalid-await]
             if self.engine_config.ttl is not None:
                 await self.async_client.expire(self.key, self.engine_config.ttl)
         else:
             # TODO: merge ops in a transaction
             await self.async_client.json().arrappend(
                 self.key, self.engine_config.array_path, *messages
-            )  # type: ignore
-            await self.async_client.json().set(self.key, Path(".updated_at"), ts_now)  # type: ignore
+            )  # ty: ignore[invalid-await]
+            await self.async_client.json().set(self.key, Path(".updated_at"), ts_now)  # ty: ignore[invalid-await]
 
     async def get(self) -> list[JSON]:
-        messages = await self.async_client.json().get(self.key, self.engine_config.array_path)  # type: ignore
+        messages = await self.async_client.json().get(self.key, self.engine_config.array_path)  # ty: ignore[invalid-await]
         return messages or []
 
     async def put(self, data: dict):
@@ -79,16 +79,16 @@ class RedisMemorySync(MemorySync["RedisMemory"]):
         }
 
         if (self.pm.sync_client.exists(self.pm.key)) == 0:  # does not exist, create it
-            self.pm.sync_client.json().set(self.pm.key, Path.root_path(), data)  # type: ignore
+            self.pm.sync_client.json().set(self.pm.key, Path.root_path(), data)
             if self.pm.engine_config.ttl is not None:
                 self.pm.sync_client.expire(self.pm.key, self.pm.engine_config.ttl)
         else:
             # TODO: to transaction
             self.pm.sync_client.json().arrappend(
                 self.pm.key, self.pm.engine_config.array_path, *messages
-            )  # type: ignore
-            self.pm.sync_client.json().set(self.pm.key, Path(".updated_at"), ts_now)  # type: ignore
+            )
+            self.pm.sync_client.json().set(self.pm.key, Path(".updated_at"), ts_now)
 
     def get(self) -> list[JSON]:
-        messages = self.pm.sync_client.json().get(self.pm.key, self.pm.engine_config.array_path)  # type: ignore
-        return messages or []  # type: ignore
+        messages = self.pm.sync_client.json().get(self.pm.key, self.pm.engine_config.array_path)
+        return messages or []  # ty: ignore[invalid-return-type]

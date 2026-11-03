@@ -13,7 +13,7 @@ class RedisEngine(BaseEngine):
     key_prefix = "memx:session:"
     array_path = ".messages"
 
-    def __init__(self, uri: str, setup: bool = False, ttl: int = None, **kwargs):
+    def __init__(self, uri: str, setup: bool = False, ttl: int | None = None, **kwargs):
         """
         Redis memory engine.
 
@@ -24,12 +24,12 @@ class RedisEngine(BaseEngine):
         """
 
         sync_kwargs = filter_kwargs(redis.Redis.__init__, kwargs) | {"decode_responses": True}
-        async_kwargs = filter_kwargs(redis.asyncio.Redis.__init__, kwargs) | {  # type: ignore
+        async_kwargs = filter_kwargs(redis.asyncio.Redis.__init__, kwargs) | {
             "decode_responses": True
         }
 
         self.sync_client = redis.Redis.from_url(uri, **sync_kwargs)
-        self.async_client = redis.asyncio.Redis.from_url(uri, **async_kwargs)  # type: ignore
+        self.async_client = redis.asyncio.Redis.from_url(uri, **async_kwargs)
 
         self.engine_config = RedisEngineConfig(
             prefix=self.key_prefix, array_path=self.array_path, ttl=ttl
@@ -46,9 +46,11 @@ class RedisEngine(BaseEngine):
         )  # every session has its own config instance (?)
         return RedisMemory(self.async_client, self.sync_client, engine_config)
 
-    async def get_session(self, id: str) -> RedisMemory | None:
-        if (await self.async_client.exists(f"{self.key_prefix}{id}")) > 0:
-            return RedisMemory(self.async_client, self.sync_client, self.engine_config, id)
+    async def get_session(self, session_id: str) -> RedisMemory | None:
+        if (await self.async_client.exists(f"{self.key_prefix}{session_id}")) > 0:
+            return RedisMemory(
+                self.async_client, self.sync_client, self.engine_config, session_id
+            )
 
     async def close(self) -> None:
         """Close the asynchronous Redis client."""
@@ -64,7 +66,7 @@ class RedisEngine(BaseEngine):
             # https://github.com/RedisJSON/RedisJSON
             self.sync_client.get("memx")
             self.sync_client.json().get("memx", Path.root_path())
-        except redis.exceptions.ConnectionError as e:  # type: ignore
+        except redis.exceptions.ConnectionError as e:
             raise RuntimeError(f"Failed to connect to Redis instance: {e}") from e
         except Exception as e:
             raise RuntimeError("RedisJSON not found") from e
@@ -78,7 +80,7 @@ class RedisEngineSync(EngineSync["RedisEngine"]):
         self.pe.sync_client.close()
 
     def get_session(self, id: str | UUID) -> RedisMemory | None:
-        if self.pe.sync_client.exists(f"{self.pe.key_prefix}{id}") > 0:  # type: ignore
+        if self.pe.sync_client.exists(f"{self.pe.key_prefix}{id}") > 0:  # ty: ignore[unsupported-operator]
             return RedisMemory(
                 self.pe.async_client, self.pe.sync_client, self.pe.engine_config, str(id)
             )

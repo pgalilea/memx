@@ -30,13 +30,13 @@ async def test_put_and_get_one_async(tmp_path):
     assert await m1.get_one() == data
 
 
-def test_put_and_get_one_in_memory():
+async def test_put_and_get_one_in_memory():
     m1 = InMemory()
 
-    assert m1.get_one() is None
+    assert await m1.get_one() is None
 
     data = {"user": "alice", "preferences": {"language": "en"}}
-    m1.put(data)
+    await m1.put(data)
 
-    assert m1.get() == [data]
-    assert m1.get_one() == data
+    assert await m1.get() == [data]
+    assert await m1.get_one() == data

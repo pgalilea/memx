@@ -1,5 +1,5 @@
 # Source: https://github.com/python/cpython/blob/main/Lib/uuid.py
-# type: ignore
+# ty: ignore
 
 r"""UUID objects (universally unique identifiers) according to RFC 4122/9562.
 

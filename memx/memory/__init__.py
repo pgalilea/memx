@@ -32,17 +32,18 @@ class MemorySync(Generic[Mem]):
 
 class BaseMemory(ABC):
     sync: MemorySync
+    _session_id: str
 
     @abstractmethod
-    def add(self, messages: list[JSON]):
+    async def add(self, messages: list[JSON]) -> None:
         """Add messages to the memory."""
         pass
 
     @abstractmethod
-    def get(self) -> list[JSON]:
+    async def get(self) -> list[JSON]:
         """Get messages from the memory."""
         pass
 
     def get_id(self) -> str:
         """Get the session id."""
-        return self._session_id  # type: ignore
+        return self._session_id
