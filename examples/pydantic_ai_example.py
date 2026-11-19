@@ -1,9 +1,13 @@
-# Reference: https://ai.pydantic.dev/message-history/
+# Reference: https://pydantic.dev/docs/ai/core-concepts/message-history/
+#
+# Tested on
+# pydantic-ai==2.71.0
+# openai==3.55.1
 
 import asyncio
 
-import orjson
-from pydantic_ai import Agent, ModelMessagesTypeAdapter
+from pydantic_ai import Agent
+from pydantic_ai.messages import ModelMessagesTypeAdapter
 
 from memx.engine.sqlite import SQLiteEngine
 
@@ -18,10 +22,9 @@ async def main():
 
     result1 = await agent.run('Where does "hello world" come from?')
 
-    # it is your responsability to add the messages as a list[dict]
-    messages = orjson.loads(result1.new_messages_json())
+    messages = ModelMessagesTypeAdapter.dump_python(result1.all_messages(), mode="json")
 
-    await m1.add(messages)  # messages: list[dict] must be json serializable
+    await m1.add(messages)  # messages: list[JSON] must be json serializable
 
     session_id = m1.get_id()
     print("Messages added with session_id: ", session_id)

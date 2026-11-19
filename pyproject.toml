@@ -80,6 +80,7 @@ source-include = ["tests/**"]
 
 [tool.ruff]
 line-length = 100
+extend-exclude = ["scripts/*.ipynb"]
 
 [tool.ruff.lint]
 select = [
@@ -90,10 +91,6 @@ select = [
     "B",  # flake8-bugbear
     "C4",  # flake8-comprehensions
     "UP",  # pyupgrade
-]
-ignore = [
-    "F401",
-    "F403"
 ]
 
 [tool.ruff.lint.isort]

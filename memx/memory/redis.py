@@ -54,7 +54,7 @@ class RedisMemory(BaseMemory):
 
     async def get(self) -> list[JSON]:
         messages = await self.async_client.json().get(self.key, self.engine_config.array_path)
-        return messages or []  # ty: ignore[invalid-return-type]
+        return messages or []  # ty: ignore[invalid-explicit-return]
 
     async def put(self, data: dict):
         await self.add([data])
@@ -91,4 +91,4 @@ class RedisMemorySync(MemorySync["RedisMemory"]):
 
     def get(self) -> list[JSON]:
         messages = self.pm.sync_client.json().get(self.pm.key, self.pm.engine_config.array_path)
-        return messages or []  # ty: ignore[invalid-return-type]
+        return messages or []  # ty: ignore[invalid-explicit-return]

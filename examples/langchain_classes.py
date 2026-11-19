@@ -1,7 +1,7 @@
 # https://docs.langchain.com/oss/python/langchain/messages#basic-usage
 
 from langchain.chat_models import init_chat_model
-from langchain.messages import AIMessage, HumanMessage, SystemMessage, ToolMessage
+from langchain.messages import AIMessage, HumanMessage, SystemMessage
 from langchain_core.messages import messages_from_dict
 
 from memx.engine.sqlite import SQLiteEngine
