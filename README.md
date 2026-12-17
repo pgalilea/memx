@@ -6,8 +6,6 @@
 <p align="center">Lightweight and extensible memory layer for LLMs.</p>
 <br/><br/>
 
-**Important Disclaimer**: Lock the package version and run your own tests :)
-
 
 ##  🔥 Key Features
 - **Framework agnostic**: Use your preferred AI agent framework.

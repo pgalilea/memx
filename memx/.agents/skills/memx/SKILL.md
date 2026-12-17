@@ -12,7 +12,7 @@ Official memx skill to write code with best practices, keeping up to date with n
 * Two layers: `Engine` (factory, one per backend/process) and `Memory` (session, one per conversation).
 * Create a new session: `engine.create_session()`. Resume one: `await engine.get_session(id)`; returns `None` if not found.
 * All methods are `async`; blocking variants live under `.sync`. Never call `.sync` methods inside `async` code.
-* Messages are `list[JSON]`: orjson-serializable dicts (`{"role": ..., "content": ...}`). No forced schema.
+* Messages are `list[JSON]`: JSON-serializable dicts (`{"role": ..., "content": ...}`). No forced schema.
 * Session IDs are UUIDv7, auto-assigned; get them with `m.get_id()` and persist to resume later.
 * Blocking startup work (`setup=True`, `ttl=...`) runs at engine init (call it once at app startup, not per request).
 * Close with `await engine.close()` (blocking: `engine.sync.close()`). Same call for every engine.

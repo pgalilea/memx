@@ -1,7 +1,7 @@
 from datetime import UTC, datetime
 from typing import TYPE_CHECKING, Union
 
-import orjson
+import jiter
 from sqlalchemy import text
 
 from memx.models import JSON
@@ -58,7 +58,7 @@ def format_messages(session_id: str, messages: list[JSON]) -> dict:
     ts_now = datetime.now(UTC).isoformat()
     data = {
         "session_id": session_id,
-        "message": orjson.dumps(messages).decode("utf-8"),
+        "message": jiter.to_json(messages).decode("utf-8"),
         "created_at": ts_now,
         "updated_at": ts_now,
     }

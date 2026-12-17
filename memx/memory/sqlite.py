@@ -1,4 +1,4 @@
-import orjson
+import jiter
 from sqlalchemy import Result, text
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 from sqlalchemy.orm import Session, sessionmaker
@@ -90,6 +90,6 @@ def _merge_messages(msg_result: Result) -> list[JSON]:
     messages = []
 
     for r in result:
-        messages.extend(orjson.loads(r["message"]))
+        messages.extend(jiter.from_json(r["message"].encode("utf-8")))
 
     return messages

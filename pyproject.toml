@@ -1,6 +1,6 @@
 [project]
 name = "memx-ai"
-version = "0.1.19"
+version = "0.1.20"
 description = "Lightweight and extensible memory layer for LLMs"
 readme = "README.md"
 license = "MIT"
@@ -26,7 +26,7 @@ classifiers = [
 
 dependencies = [
     "aiofiles>=25.1.0",
-    "orjson>=3.11.4",
+    "jiter>=0.20.1",
     "typing-extensions>=4.15.0",
 ]
 
@@ -40,7 +40,7 @@ dev = [
     "redis>=7.0.1",
     "ruff>=0.14.2",
     "testcontainers[mongodb,postgres,redis]>=4.13.3",
-    "ty>=0.0.96",
+    "ty>=1.5.0",
 ]
 
 [project.optional-dependencies]
